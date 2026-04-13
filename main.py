@@ -1,5 +1,5 @@
 import argparse
-import asyncio
+import asyncio  # used for demo mode
 import os
 import sys
 
@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 from db import init_db, list_vessels, search_by_name
 from tracker import track
+from demo import run_demo
 
 
 def print_vessels(rows: list) -> None:
@@ -31,7 +32,7 @@ def cmd_track() -> None:
     if not api_key:
         print("Error: AISSTREAM_API_KEY not set. Add it to .env or environment.", file=sys.stderr)
         sys.exit(1)
-    asyncio.run(track(api_key))
+    track(api_key)
 
 
 def cmd_list() -> None:
@@ -72,6 +73,8 @@ def main() -> None:
     serve_parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     serve_parser.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000)")
 
+    sub.add_parser("demo", help="Run demo mode with simulated vessels (no API key needed)")
+
     args = parser.parse_args()
 
     if args.command == "track":
@@ -82,6 +85,8 @@ def main() -> None:
         cmd_search(args.name)
     elif args.command == "serve":
         cmd_serve(args.host, args.port)
+    elif args.command == "demo":
+        asyncio.run(run_demo())
     else:
         parser.print_help()
 
