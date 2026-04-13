@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIS Vessel Tracker</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      <div id="logo">
+        <span id="logo-icon">⚓</span>
+        <span id="logo-text">AIS Tracker</span>
+      </div>
+      <div id="live-badge"><span class="pulse-dot"></span>LIVE</div>
+    </div>
+
+    <div id="search-wrap">
+      <input id="search-input" type="text" placeholder="Search vessel name…" autocomplete="off" />
+      <span id="search-icon">⌕</span>
+    </div>
+
+    <div id="vessel-count-bar">
+      <span id="vessel-count">0</span> vessels tracked
+    </div>
+
+    <ul id="vessel-list"></ul>
+
+    <div id="sidebar-footer">
+      Updates every 5 s &nbsp;·&nbsp; <span id="last-update">—</span>
+    </div>
+  </aside>
+
+  <!-- ── Detail panel ────────────────────────────────────── -->
+  <div id="detail-panel" class="hidden">
+    <button id="detail-close">✕</button>
+    <div id="detail-flag">🚢</div>
+    <h2 id="detail-name">—</h2>
+    <div class="detail-grid">
+      <div class="detail-cell"><span class="label">MMSI</span><span id="d-mmsi">—</span></div>
+      <div class="detail-cell"><span class="label">Speed</span><span id="d-speed">—</span></div>
+      <div class="detail-cell"><span class="label">Heading</span><span id="d-heading">—</span></div>
+      <div class="detail-cell"><span class="label">Latitude</span><span id="d-lat">—</span></div>
+      <div class="detail-cell"><span class="label">Longitude</span><span id="d-lon">—</span></div>
+      <div class="detail-cell"><span class="label">Last seen</span><span id="d-time">—</span></div>
+    </div>
+    <div id="route-info">
+      <span id="route-points">—</span> route points loaded
+    </div>
+  </div>
+
+  <!-- ── Map ────────────────────────────────────────────── -->
+  <div id="map"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.env
+vessels.db
+__pycache__/
+*.pyc
+.venv/
